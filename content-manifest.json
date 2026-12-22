@@ -1,0 +1,109 @@
+{
+  "syncedAt": "2026-12-22T07:28:36+08:00",
+  "sourceNotesRepo": "Chenhongbo01/personal-site",
+  "sourcePdfRepo": "Chenhongbo01/study-notes",
+  "notes": [
+    {
+      "name": "2026-12-20-大学物理下课程笔记.md",
+      "sha": "99f770ecad17156d3d78eff34c83488233760497",
+      "size": 953
+    },
+    {
+      "name": "2026-12-20-模拟电子技术基础课程笔记.md",
+      "sha": "fdb28c3630cf2982bbae203bd630f46b27eb2612",
+      "size": 1005
+    },
+    {
+      "name": "2026-12-21-C语言程序设计课程笔记.md",
+      "sha": "a4fcfcc82f4532dab5c98c2b6f092f94cf6a067d",
+      "size": 1298
+    },
+    {
+      "name": "2026-12-21-固体物理基础课程笔记.md",
+      "sha": "f3c758ad497b55571abfae7e17d258ad21db5006",
+      "size": 863
+    },
+    {
+      "name": "2026-12-21-大学物理上课程笔记.md",
+      "sha": "10ba8515290547fccc9040c6108cc6196fb33ad1",
+      "size": 1041
+    },
+    {
+      "name": "2026-12-21-概率论与数理统计课程笔记.md",
+      "sha": "d060ad5ae9181abfabe9bfc9fd89888742f6a770",
+      "size": 1091
+    },
+    {
+      "name": "2026-12-21-电路课程笔记.md",
+      "sha": "b9573321a13e547f7e85e4d4f9d40a1443140860",
+      "size": 1221
+    },
+    {
+      "name": "2026-12-21-线性代数课程笔记.md",
+      "sha": "4423f62ef0e309b320aee94a74b5726d6a21d585",
+      "size": 1245
+    },
+    {
+      "name": "2026-12-21-高等数学上课程笔记.md",
+      "sha": "32ac2b8551c32d8e7ebf6649649de74c9bcc255a",
+      "size": 958
+    },
+    {
+      "name": "2026-12-21-高等数学下课程笔记.md",
+      "sha": "c7e38171bf6c1ca91ba56374c9579cfe10258224",
+      "size": 965
+    }
+  ],
+  "pdfs": [
+    {
+      "name": "C语言程序设计-课程笔记.pdf",
+      "sha": "af9b851100043f3fdb8bb68bfba817b4a2d8acf7",
+      "size": 6588084
+    },
+    {
+      "name": "固体物理基础-课程笔记.pdf",
+      "sha": "200a93517900c74de11cfebed25a3aa7e29f5943",
+      "size": 5283071
+    },
+    {
+      "name": "大学物理上-课程笔记.pdf",
+      "sha": "d78dc91f146f99b44153c6f2830c216e4b2bd0d6",
+      "size": 2948635
+    },
+    {
+      "name": "大学物理下-课程笔记.pdf",
+      "sha": "1226a5dbbf7e4f419a814da6dcf409fef070b943",
+      "size": 3492757
+    },
+    {
+      "name": "概率论与数理统计-课程笔记.pdf",
+      "sha": "e9eb1dbe9bd7cc7ab0300d8a08876868bfca3fc7",
+      "size": 2857964
+    },
+    {
+      "name": "模拟电子技术基础-课程笔记.pdf",
+      "sha": "b10f4373c1fddff7e6348660d9318ea58988cca2",
+      "size": 1947070
+    },
+    {
+      "name": "电路-课程笔记.pdf",
+      "sha": "443ae0241e615f1d2ddc74839217ffe9ef90d2d0",
+      "size": 12969539
+    },
+    {
+      "name": "线性代数-课程笔记.pdf",
+      "sha": "885fea746255d3b5f5e30d19428324636a6ae548",
+      "size": 1738260
+    },
+    {
+      "name": "高等数学上-课程笔记.pdf",
+      "sha": "d71b205a3e7ffaeb3ae2ccd6a92310e3822bb1bc",
+      "size": 2999592
+    },
+    {
+      "name": "高等数学下-课程笔记.pdf",
+      "sha": "6bb961f3dd294eb536005a4439160d7c6dd29e1e",
+      "size": 3645770
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+/* 电子科学与技术-学习网站：PDF.js 阅读器配色定制 */
+:root {
+  --toolbar-bg-color: #153d48;
+  --toolbar-color: #eef8f6;
+  --toolbar-border-color: #153d48;
+  --button-hover-color: rgba(105, 216, 190, .18);
+  --toggled-btn-bg-color: rgba(105, 216, 190, .25);
+  --sidebar-bg-color: #f3f6f6;
+  --doorhanger-bg-color: #ffffff;
+  --doorhanger-border-color: #d8e6e1;
+  --doorhanger-separator-color: #d8e6e1;
+  --field-bg-color: #ffffff;
+  --field-border-color: #cbdcd7;
+  --loading-icon: none;
+}
+.toolbar { box-shadow: 0 2px 8px rgba(16, 47, 58, .16); }
+#toolbarViewerMiddle { color: #eef8f6; }
+.toolbarButton:hover,
+.toolbarButton:focus-visible,
+.secondaryToolbarButton:hover,
+.secondaryToolbarButton:focus-visible { background-color: rgba(105, 216, 190, .18); }
+.dialogButton:hover { background-color: #e1f2ec; }
+#viewerContainer { background: #e8eeec; }
+@media (max-width: 560px) {
+  .toolbar { min-height: 36px; }
+}
