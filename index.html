@@ -50,7 +50,8 @@
       background:
         radial-gradient(circle at 15% 88%, rgba(49, 167, 150, .18), transparent 32%),
         linear-gradient(165deg, #123844 0%, #0d2832 72%);
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
       z-index: 5;
     }
     .brand { display: flex; align-items: center; gap: 12px; padding: 0 7px 28px; }
@@ -63,6 +64,7 @@
     .brand-name { font-size: 14px; font-weight: 700; letter-spacing: .04em; line-height: 1.45; }
     .brand-sub { margin-top: 2px; color: #9fc0c3; font-size: 11px; letter-spacing: .14em; }
     .nav-label { padding: 0 12px 10px; color: #72979c; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+    .semester-label { margin-top: 16px; }
     .sidebar-nav { display: flex; flex-direction: column; gap: 6px; }
     .category-button {
       width: 100%; display: flex; align-items: center; gap: 11px;
@@ -252,12 +254,13 @@
     }
     @media (max-width: 820px) {
       .shell { display: block; }
-      .sidebar { position: static; width: 100%; height: auto; padding: 17px 18px 13px; }
+      .sidebar { position: static; width: 100%; height: auto; padding: 17px 18px 13px; overflow: visible; }
       .brand { padding: 0 2px 15px; }
       .brand-mark { width: 38px; height: 38px; border-radius: 12px; }
       .brand-name { font-size: 13px; }
       .nav-label, .sidebar-bottom { display: none; }
       .sidebar-nav { flex-direction: row; gap: 7px; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+      .semester-nav { margin-top: 8px; }
       .sidebar-nav::-webkit-scrollbar { display: none; }
       .category-button { width: auto; flex: 0 0 auto; padding: 9px 12px; }
       .category-button.active { box-shadow: none; }
@@ -310,7 +313,9 @@
         <span><span class="brand-name">电子科学与技术<br>学习网站</span><span class="brand-sub" style="display:block">EST · STUDY HUB</span></span>
       </a>
       <div class="nav-label">课程分类 / COURSES</div>
-      <nav class="sidebar-nav" id="categoryNav"></nav>
+      <nav class="sidebar-nav" id="categoryNav" aria-label="按课程类别筛选"></nav>
+      <div class="nav-label semester-label">学期分类 / SEMESTERS</div>
+      <nav class="sidebar-nav semester-nav" id="semesterNav" aria-label="按学期筛选"></nav>
       <div class="sidebar-bottom">
         <div class="side-progress" id="sideProgress"></div>
         <p class="side-note">学习进度仅保存在当前浏览器。<br>无需登录，也不会上传学习记录。</p>
@@ -414,7 +419,7 @@
     "id": "probability",
     "title": "概率论与数理统计课程笔记",
     "date": "2026-12-21",
-    "semester": "",
+    "semester": "大二上",
     "category": "数学基础",
     "tags": [
       "概率论与数理统计",
@@ -465,7 +470,7 @@
     "id": "physics-2",
     "title": "大学物理（下）课程笔记",
     "date": "2026-12-20",
-    "semester": "",
+    "semester": "大二上",
     "category": "物理基础",
     "tags": [
       "大学物理",
@@ -490,7 +495,7 @@
     "id": "solid-state",
     "title": "固体物理基础 课程笔记",
     "date": "2026-12-21",
-    "semester": "",
+    "semester": "大二上",
     "category": "物理基础",
     "tags": [
       "固体物理",
@@ -542,7 +547,7 @@
     "id": "analog-electronics",
     "title": "模拟电子技术基础课程笔记",
     "date": "2026-12-20",
-    "semester": "",
+    "semester": "大二上",
     "category": "电子专业",
     "tags": [
       "模拟电子技术",
@@ -606,6 +611,7 @@
       { name: "电子专业", icon: "chip" },
       { name: "编程基础", icon: "code" }
     ];
+    const SEMESTERS = ["全部学期", "大一上", "大一下", "大二上", "大二下", "大三上", "大三下"];
     const STATUS_FILTERS = [
       { id: "all", label: "全部状态" },
       { id: "unstarted", label: "未开始" },
@@ -615,6 +621,7 @@
     const STORAGE_KEY = "est-learning.progress.v1";
     const state = {
       category: "全部课程",
+      semester: "全部学期",
       status: "all",
       query: "",
       progress: loadProgress()
@@ -622,6 +629,7 @@
 
     const app = document.getElementById("app");
     const categoryNav = document.getElementById("categoryNav");
+    const semesterNav = document.getElementById("semesterNav");
     const sideProgress = document.getElementById("sideProgress");
 
     function icon(name, extraClass = "") {
@@ -688,6 +696,12 @@
           <span class="nav-icon">${icon(category.icon)}</span><span class="label">${esc(category.name)}</span><span class="count">${count}</span>
         </button>`;
       }).join("");
+      semesterNav.innerHTML = SEMESTERS.map(semester => {
+        const count = semester === "全部学期" ? NOTES.length : NOTES.filter(note => note.semester === semester).length;
+        return `<button class="category-button semester-button ${state.semester === semester ? "active" : ""}" data-semester="${esc(semester)}" aria-pressed="${state.semester === semester}">
+          <span class="nav-icon">${icon("clock")}</span><span class="label">${esc(semester)}</span><span class="count">${count}</span>
+        </button>`;
+      }).join("");
       const overall = overallProgress();
       const completed = NOTES.filter(note => progressFor(note.id).value >= 100).length;
       sideProgress.innerHTML = `<div class="side-progress-top"><span>总学习进度</span><strong>${overall}%</strong></div>
@@ -699,6 +713,7 @@
       const query = state.query.trim().toLocaleLowerCase("zh-CN");
       return NOTES.filter(note => {
         if (state.category !== "全部课程" && note.category !== state.category) return false;
+        if (state.semester !== "全部学期" && note.semester !== state.semester) return false;
         if (state.status !== "all" && statusOf(progressFor(note.id).value) !== state.status) return false;
         if (!query) return true;
         const haystack = [note.title, note.category, note.semester, note.summary, note.structure, ...(note.tags || []), ...(note.chapters || [])].join(" ").toLocaleLowerCase("zh-CN");
@@ -726,7 +741,7 @@
     }
 
     function emptyState() {
-      return `<div class="empty-state"><div class="empty-icon">${icon("search")}</div><h3>没有找到匹配的笔记</h3><p>可以换一个关键词，或清除课程分类与学习状态筛选。</p><button class="secondary-button" data-action="reset-filters">${icon("reset")}清除筛选</button></div>`;
+      return `<div class="empty-state"><div class="empty-icon">${icon("search")}</div><h3>没有找到匹配的笔记</h3><p>可以换一个关键词，或清除课程、学期与学习状态筛选。</p><button class="secondary-button" data-action="reset-filters">${icon("reset")}清除筛选</button></div>`;
     }
 
     function recentSection() {
@@ -858,6 +873,13 @@
         render();
         return;
       }
+      const semester = event.target.closest("[data-semester]");
+      if (semester) {
+        state.semester = semester.dataset.semester;
+        if (location.hash) history.pushState("", document.title, location.pathname + location.search);
+        render();
+        return;
+      }
       const status = event.target.closest("[data-status]");
       if (status) { state.status = status.dataset.status; renderHome(); return; }
       const action = event.target.closest("[data-action]");
@@ -865,7 +887,7 @@
       const name = action.dataset.action;
       const id = action.dataset.note;
       if (name === "clear-search") { state.query = ""; renderHome(); document.getElementById("searchInput")?.focus(); }
-      if (name === "reset-filters") { state.query = ""; state.status = "all"; state.category = "全部课程"; render(); }
+      if (name === "reset-filters") { state.query = ""; state.status = "all"; state.category = "全部课程"; state.semester = "全部学期"; render(); }
       if (name === "open-reader") openReader(id);
       if (name === "complete-note") { setProgress(id, 100); render(); }
       if (name === "reset-note") { setProgress(id, 0); render(); }
@@ -895,6 +917,7 @@
         event.preventDefault();
         if (location.hash) history.pushState("", document.title, location.pathname + location.search);
         state.category = "全部课程";
+        state.semester = "全部学期";
         state.status = "all";
         render();
         document.getElementById("searchInput")?.focus();

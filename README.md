@@ -5,6 +5,7 @@
 ## 功能
 
 - **课程分类**：数学基础、物理基础、电子专业、编程基础。
+- **学期分类**：大一上至大三下共六个学期，可与课程分类组合筛选。
 - **笔记搜索**：搜索课程名、章节、摘要、标签和笔记结构。
 - **PDF 阅读**：使用随仓库部署的 Mozilla PDF.js，支持翻页、缩放、全文搜索、打印和下载。
 - **学习进度**：每门课可记录 0–100% 进度，显示总进度与最近学习。
@@ -44,7 +45,7 @@ python -m http.server 8000
 
 ## 更新课程笔记
 
-1. 将新的 Markdown 笔记放入 `notes/`，front matter 保留 `title`、`date`、`tags`、`attachments`。
+1. 将新的 Markdown 笔记放入 `notes/`，front matter 保留 `title`、`date`、`semester`、`tags`、`attachments`；`semester` 使用“大一上”至“大三下”的六个学期名称。
 2. 将对应 PDF 复制到 `assets/pdfs/`；Markdown 附件文件名必须与本地 PDF 文件名一致。
 3. 运行 `python scripts/update_data.py`，更新 `index.html` 中的数据。
 4. 检查分类、搜索、PDF 阅读和进度后，提交并推送到 `main`。
