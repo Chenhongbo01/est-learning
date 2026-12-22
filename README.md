@@ -9,6 +9,8 @@
 - **笔记搜索**：搜索课程名、章节、摘要、标签和笔记结构。
 - **PDF 阅读**：使用随仓库部署的 Mozilla PDF.js，支持翻页、缩放、全文搜索、打印和下载。
 - **学习进度**：每门课可记录 0–100% 进度，显示总进度与最近学习。
+- **独立课程页**：每门课都有 `courses/<课程 ID>/` 静态详情页，不执行 JavaScript 也能读取简介、章节和 PDF 入口。
+- **搜索引擎支持**：每页具有独立标题、描述、canonical 和 LearningResource 结构化数据，并提供 `robots.txt` 与 `sitemap.xml`。
 
 > 学习进度使用浏览器 localStorage，仅保存在当前浏览器，不上传、不跨设备同步；清除浏览器数据会删除进度。
 
@@ -25,11 +27,14 @@
 ## 项目结构
 
 ```text
-index.html                 网站页面、样式和交互（数据内嵌）
+index.html                 网站首页、样式、交互和内嵌课程数据
+courses/<课程 ID>/         各课程独立静态 HTML 详情页
 notes/                     原始 Markdown 课程笔记
 assets/pdfs/               本地 PDF 附件
 assets/pdfjs/              PDF.js 6.5.438 legacy 阅读器及许可证
-scripts/update_data.py     从 Markdown 重建内嵌课程数据
+scripts/update_data.py     重建课程数据、静态首页/详情页和 SEO 文件
+robots.txt                 搜索引擎抓取规则与 sitemap 地址
+sitemap.xml                首页及所有课程页的规范网址
 content-manifest.json      内容来源、SHA 和大小清单
 ```
 
@@ -47,8 +52,8 @@ python -m http.server 8000
 
 1. 将新的 Markdown 笔记放入 `notes/`，front matter 保留 `title`、`date`、`semester`、`tags`、`attachments`；`semester` 使用“大一上”至“大三下”的六个学期名称。
 2. 将对应 PDF 复制到 `assets/pdfs/`；Markdown 附件文件名必须与本地 PDF 文件名一致。
-3. 运行 `python scripts/update_data.py`，更新 `index.html` 中的数据。
-4. 检查分类、搜索、PDF 阅读和进度后，提交并推送到 `main`。
+3. 运行 `python scripts/update_data.py`，同步更新首页数据、静态课程列表、独立课程页、canonical/描述和 sitemap。
+4. 检查分类、搜索、独立课程链接、PDF 阅读和进度后，提交并推送到 `main`。
 5. 若新课程没有匹配现有分类或 ID 规则，先补充 `scripts/update_data.py` 中的规则。
 
 ## 部署

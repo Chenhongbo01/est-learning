@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chenhongbo01.github.io/est-learning/sitemap.xml
