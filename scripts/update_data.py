@@ -124,7 +124,7 @@ def static_home(notes: list[dict]) -> str:
   <div class="section-heading"><div><p class="eyebrow">Course Library</p><h2 id="staticLibraryTitle">课程笔记</h2></div><span class="result-count">共 {len(notes)} 门课程</span></div>
   <div class="note-grid">{cards}</div>
 </section>
-<footer class="footer"><span>电子科学与技术-学习网站 · 课程笔记独立副本</span><span>内容由个人网站整理同步 · 学习记录仅存于本机</span></footer>'''
+<footer class="footer"><span>电子科学与技术-学习网站 · 课程笔记独立副本</span><span>内容由<a href="https://chenhongbo01.github.io/personal-site/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">个人网站</a>整理同步 · 学习记录仅存于本机</span></footer>'''
 
 
 def static_detail(note: dict) -> str:
