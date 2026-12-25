@@ -1,0 +1,56 @@
+name: Add personal-site backlink
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Add backlink to footers
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const path = require('path');
+          const oldText = '内容由个人网站整理同步';
+          const newText = '内容由<a href="https://chenhongbo01.github.io/personal-site/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px;">个人网站</a>整理同步';
+          function walk(dir) {
+            let out = [];
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (entry.name === '.git') continue;
+              const full = path.join(dir, entry.name);
+              if (entry.isDirectory()) out = out.concat(walk(full));
+              else out.push(full);
+            }
+            return out;
+          }
+          let changed = 0;
+          for (const file of walk('.')) {
+            if (!file.endsWith('.html') && file !== path.join('scripts', 'update_data.py')) continue;
+            let text = fs.readFileSync(file, 'utf8');
+            if (!text.includes(oldText) || text.includes('href="https://chenhongbo01.github.io/personal-site/"')) continue;
+            const next = text.split(oldText).join(newText);
+            fs.writeFileSync(file, next);
+            console.log('updated', file);
+            changed++;
+          }
+          console.log('total files changed:', changed);
+          NODE
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Add link to personal-site in footer"
+            git push
+          fi
